@@ -1,5 +1,7 @@
 # OnePlus 16 AERA Recovery
 
+[English](README_EN.md) | 中文
+
 这是 OnePlus 16 的独立 AERA 设备树仓库，目标是完整 AERA 原生 recovery。Skyward 仅用于核对设备启动、触摸和 WiFi 实现。
 
 | 项目 | 配置 |
