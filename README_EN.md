@@ -1,5 +1,7 @@
 # OnePlus 16 AERA Recovery
 
+[中文](README.md) | English
+
 This is the standalone AERA device tree for the OnePlus 16. The goal is a
 complete native AERA recovery. Skyward is used only as a reference for device
 boot, touch, and Wi-Fi behavior.
