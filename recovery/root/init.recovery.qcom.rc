@@ -13,6 +13,12 @@ on init
     start hwservicemanager
     write /sys/class/backlight/panel0-backlight/brightness 200
     setprop sys.usb.configfs 1
+    # OPPO's recovery boot path does not always export ro.boot.usbcontroller.
+    # Without a UDC name, init.recovery.usb.rc writes an empty UDC and ADB/MTP
+    # never enumerate. Use the art dwc3 controller as the fallback; the
+    # ro.boot.usbcontroller trigger below overrides it when the bootloader does
+    # provide one.
+    setprop sys.usb.controller a600000.dwc3
     setprop vendor.gatekeeper.is_security_level_spu 0
     setprop vendor.gatekeeper.disable_spu true
     setprop prepdecrypt.setpatch true
