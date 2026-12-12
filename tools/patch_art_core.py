@@ -49,6 +49,11 @@ def main():
             '        if entry.name.startswith("vendor/art-abi/bin/") and stat.S_ISREG(entry.fields[1]):\n'
             '            entry.fields[1] = stat.S_IFREG | 0o755\n'
             '    files = prepare_bootstrap(entries)')
+    replace(root / "aeraui/localization/fonts/aera_fallback.cpp",
+            "  return kBaseFonts[index];\n",
+            "  if (auto *font = LoadExternalFont(AERA_COMMON_FONT_ROOT \"/Roboto-Regular.ttf\", kSizes[index]))\n"
+            "    return font;\n"
+            "  return kBaseFonts[index];\n")
     if sys.argv[2:] == ["--runtime-only"]:
         return
     prepare_browser_gpu(android)
